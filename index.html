@@ -220,7 +220,7 @@ footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 
     <div class="stage-wrap">
       <div class="shot" id="stage" aria-label="戶別頁的全螢幕平面圖：逐區記檢查點與判定">
-        <div class="chrome"><i></i><i></i><i></i><span>homepass · 澄品四季 A1-5F</span></div>
+        <div class="chrome"><i></i><i></i><i></i><span>homepass · 示範花園 A1-5F</span></div>
         <div class="view" id="stage-view">
           <img src="img/03-unit.jpg" width="2880" height="2160" alt="戶別頁按下平面圖鈕後的全螢幕平面圖：客廳、餐廳、臥室、衛浴與陽台，可以縮放">
           <div class="wash" id="wash"></div>
@@ -273,7 +273,7 @@ footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
       <div class="round" data-n="0"><div class="node">✓</div><div class="name">結案</div><div class="big"><span class="cnt">0</span><small>個未結</small></div><p class="note">戶別標記完成即鎖定；要再動先重新開啟，交出去的文件不會無聲分岔。</p></div>
     </div>
     <div class="shot reveal">
-      <div class="chrome"><i></i><i></i><i></i><span>homepass · 文心朗朗 C1-3F · 檢驗紀錄</span></div>
+      <div class="chrome"><i></i><i></i><i></i><span>homepass · 範例雅苑 C1-11F · 檢驗紀錄</span></div>
       <div class="view"><img src="img/04-unit-rounds.jpg" width="2880" height="1800" alt="檢驗紀錄：初驗、第 1 次複驗、第 2 次複驗各一列，記著檢驗日期、完成時間與負責人"></div>
     </div>
   </div>
@@ -282,8 +282,8 @@ footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 <section class="split flip repairs" id="repairs">
   <div class="wrap">
     <div class="shot reveal">
-      <div class="chrome"><i></i><i></i><i></i><span>homepass · 文心朗朗 · 修繕</span></div>
-      <div class="view"><img src="img/05-repairs.jpg" width="2880" height="2142" alt="修繕清單：每一筆待修的戶別、區域、工種、內容、狀態與指派的修繕廠商"></div>
+      <div class="chrome"><i></i><i></i><i></i><span>homepass · 範例雅苑 · 修繕</span></div>
+      <div class="view"><img src="img/05-repairs.jpg" width="2880" height="1920" alt="修繕清單：每一筆待修的戶別、區域、工種、內容、狀態與指派的修繕廠商"></div>
     </div>
     <div class="copy reveal">
       <p class="label">修繕</p>
@@ -409,14 +409,14 @@ footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
       wash = document.getElementById('wash'), ticker = document.getElementById('ticker');
   // 全螢幕平面圖鋪滿截圖，房間的位置取自示範戶型的區域範圍（見 README）。
   var rooms = [
-    {name:'客廳', x:15.5, y:27.9, w:20.0, h:41.4, v:'pass', trade:'鋁窗', text:'落地窗開關順暢、無滲水痕'},
-    {name:'餐廳', x:38.9, y:27.9, w:24.6, h:41.4, v:'fail', trade:'水電', text:'插座無接地'},
-    {name:'書房', x:63.0, y:26.8, w:21.3, h:39.2, v:'pass', trade:'油漆', text:'牆面平整無色差'},
-    {name:'主衛浴',x:84.6, y:26.8, w:19.8, h:39.2, v:'fail', trade:'泥作', text:'地坪洩水坡度不足，積水'},
-    {name:'主臥', x:16.3, y:71.2, w:21.5, h:43.1, v:'fail', trade:'泥作', text:'窗台磁磚空鼓 2 片'},
-    {name:'次臥', x:39.7, y:71.2, w:23.1, h:43.1, v:'pass', trade:'木作', text:'房門關閉無異音、門縫均勻'},
-    {name:'客衛浴',x:73.4, y:57.5, w:42.2, h:20.1, v:'pass', trade:'水電', text:'淋浴龍頭冷熱正常'},
-    {name:'陽台', x:73.4, y:80.7, w:42.2, h:24.3, v:'fail', trade:'防水', text:'女兒牆泛水未施作'}
+    {name:'客廳', x:18.7, y:28.1, w:26.3, h:41.9, v:'pass', trade:'鋁窗', text:'落地窗開關順暢、無滲水痕'},
+    {name:'餐廳', x:44.1, y:28.1, w:22.5, h:41.9, v:'fail', trade:'水電', text:'插座無接地'},
+    {name:'書房', x:75.5, y:18.4, w:38.0, h:22.5, v:'pass', trade:'油漆', text:'牆面平整無色差'},
+    {name:'主衛浴',x:75.5, y:41.7, w:38.0, h:21.9, v:'fail', trade:'泥作', text:'地坪洩水坡度不足，積水'},
+    {name:'主臥', x:16.4, y:71.5, w:21.7, h:42.7, v:'fail', trade:'泥作', text:'窗台磁磚空鼓 2 片'},
+    {name:'次臥', x:41.8, y:71.5, w:27.1, h:42.7, v:'pass', trade:'木作', text:'房門關閉無異音、門縫均勻'},
+    {name:'客衛浴',x:75.5, y:63.9, w:38.0, h:20.4, v:'pass', trade:'水電', text:'淋浴龍頭冷熱正常'},
+    {name:'陽台', x:75.5, y:84.0, w:38.0, h:17.7, v:'fail', trade:'防水', text:'女兒牆泛水未施作'}
   ];
   var i = 0;
   function step(){
