@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>驗厝通 HomePass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F7F8FA;--paper-2:#FFFFFF;--line:#D6DBE3;--line-2:#E6EAF0;
+  --ink:#0F1E3A;--ink-2:#42506A;--ink-3:#7A869C;
+  --blue:#2B4C9B;--blue-soft:#DCE5F7;
+  --seal:#C8321E;--seal-soft:#F8E1DC;
+  --pass:#1E7A4C;--pass-soft:#DDF0E5;
+  --fail:#B3261E;--fail-soft:#F9DEDA;
+  --grid:rgba(43,76,155,.10);
+  --shadow:0 30px 80px -40px rgba(15,30,58,.28), 0 1px 0 rgba(15,30,58,.04);
+  --frame:#FFFFFF;
+  --radius:8px;
+  --font-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B1220;--paper-2:#121B2E;--line:#2A3650;--line-2:#1F2A40;
+    --ink:#EDF1F7;--ink-2:#B7C1D3;--ink-3:#7F8BA3;
+    --blue:#7FA0E8;--blue-soft:#1B2A4C;
+    --seal:#E8604B;--seal-soft:#3A1C18;
+    --pass:#5FC48F;--pass-soft:#12301F;
+    --fail:#F07A6E;--fail-soft:#3A1816;
+    --grid:rgba(127,160,232,.12);
+    --shadow:0 30px 80px -40px rgba(0,0,0,.7);
+    --frame:#121B2E;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0B1220;--paper-2:#121B2E;--line:#2A3650;--line-2:#1F2A40;
+  --ink:#EDF1F7;--ink-2:#B7C1D3;--ink-3:#7F8BA3;
+  --blue:#7FA0E8;--blue-soft:#1B2A4C;
+  --seal:#E8604B;--seal-soft:#3A1C18;
+  --pass:#5FC48F;--pass-soft:#12301F;
+  --fail:#F07A6E;--fail-soft:#3A1816;
+  --grid:rgba(127,160,232,.12);
+  --shadow:0 30px 80px -40px rgba(0,0,0,.7);
+  --frame:#121B2E;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-body);font-size:16px;line-height:1.8;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(2.1rem,5vw,3.8rem);font-weight:600;letter-spacing:-.015em}
+h2{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.eyebrow{font-family:var(--font-body);font-size:.8rem;letter-spacing:.12em;color:var(--ink-3)}
+.lede{color:var(--ink-2);font-size:1.05rem;max-width:34em;line-height:1.9}
+
+#progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:2px;width:0;background:var(--ink);z-index:50;transition:width .1s linear;opacity:.6}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:1.05rem;text-decoration:none}
+.brand .mark{width:26px;height:30px;color:var(--blue);display:block}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.92rem}
+.nav ul a{text-decoration:none;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink)}
+@media (max-width:820px){.nav ul{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:500;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink-3)}
+
+/* browser frame for screenshots */
+.shot{background:var(--frame);border:1px solid var(--line-2);border-radius:14px;padding:0;box-shadow:var(--shadow);position:relative;max-width:100%;overflow:hidden}
+.shot .chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line-2)}
+.shot .chrome i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.shot .chrome span{margin-left:8px;font-family:var(--font-mono);font-size:.7rem;color:var(--ink-3)}
+.shot .view{position:relative;overflow:hidden;background:#f6f8fb}
+.shot .view img{width:100%;height:auto}
+
+/* hero */
+.hero{padding-block:88px 64px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1 em{font-style:normal;color:var(--seal);white-space:nowrap}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--ink-3);font-size:.88rem}
+.hero-facts span::before{content:"· ";color:var(--ink-3)}
+.pin{position:absolute;transform:translate(-50%,-100%) scale(.2);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s;z-index:3}
+.pin.show{transform:translate(-50%,-100%) scale(1);opacity:1}
+.pin .dot{width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--seal);box-shadow:0 0 0 3px #fff,0 6px 14px -6px rgba(0,0,0,.45)}
+.stamp{position:absolute;font-family:var(--font-display);font-weight:800;font-size:clamp(11px,1.3vw,16px);letter-spacing:.2em;padding:3px 7px 3px 9px;border:2px solid;border-radius:4px;transform:translate(-50%,-50%) rotate(-8deg) scale(1.6);opacity:0;background:rgba(255,255,255,.92);z-index:3;white-space:nowrap}
+.stamp.show{animation:press .45s cubic-bezier(.2,1.2,.3,1) forwards}
+.stamp.pass{color:#1E7A4C;border-color:#1E7A4C}
+.stamp.fail{color:#B3261E;border-color:#B3261E}
+@keyframes press{to{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}}
+.wash{position:absolute;border-radius:3px;opacity:0;transition:opacity .4s;z-index:2;mix-blend-mode:multiply}
+.wash.pass{background:rgba(30,122,76,.22)} .wash.fail{background:rgba(179,38,30,.22)}
+.wash.show{opacity:1}
+.ticker{position:absolute;left:12px;bottom:12px;z-index:4;background:rgba(255,255,255,.94);color:#0F1E3A;border:1px solid rgba(15,30,58,.08);border-radius:8px;padding:8px 12px;font-size:.8rem;display:flex;gap:10px;align-items:baseline;max-width:calc(100% - 24px);backdrop-filter:blur(6px);box-shadow:0 8px 24px -12px rgba(15,30,58,.25)}
+.ticker .k{font-family:var(--font-mono);opacity:.6}
+.ticker .v.pass{color:#1E7A4C}.ticker .v.fail{color:#B3261E}
+
+/* sections */
+section{padding-block:104px}
+.section-head{display:grid;gap:14px;max-width:44em;margin-bottom:48px}
+.reveal{transform:translateY(18px);opacity:.001;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+.reveal.in{transform:none;opacity:1}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:860px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.card{background:var(--paper-2);border:1px solid var(--line-2);border-radius:12px;padding:26px 26px 28px;display:grid;gap:10px;align-content:start}
+.card p{color:var(--ink-2);font-size:.96rem}
+.split .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.split.flip .wrap>:first-child{order:2}
+@media (max-width:960px){.split .wrap{grid-template-columns:1fr}.split.flip .wrap>:first-child{order:0}}
+.feature-list{display:grid;gap:18px;margin-top:8px;padding:0}
+.feature-list li{list-style:none;display:grid;grid-template-columns:28px 1fr;gap:12px}
+.feature-list .ico{width:28px;height:28px;border-radius:8px;border:1px solid var(--line-2);color:var(--ink-2);display:grid;place-items:center;font-family:var(--font-mono);font-size:.8rem;margin-top:2px}
+.feature-list b{font-weight:500;display:block}
+.feature-list span{color:var(--ink-2);font-size:.95rem}
+
+/* phone */
+.phone{width:min(300px,100%);margin:0 auto;background:var(--ink);border-radius:38px;padding:10px;box-shadow:var(--shadow);animation:float 7s ease-in-out infinite}
+.phone .screen{border-radius:28px;overflow:hidden;background:#f6f8fb}
+.phone img{width:100%;height:auto}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* rounds */
+.rounds{background:var(--paper-2);border-block:1px solid var(--line-2)}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+@media (max-width:860px){.timeline{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.timeline{grid-template-columns:1fr}}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--line);z-index:0}
+.timeline .fill{position:absolute;left:0;top:22px;height:2px;background:var(--ink);width:0;transition:width 2.4s cubic-bezier(.2,.8,.2,1);z-index:0}
+@media (max-width:860px){.timeline::before,.timeline .fill{display:none}}
+.round{position:relative;z-index:1;display:grid;gap:8px}
+.round .node{width:46px;height:46px;border-radius:50%;background:var(--paper);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--font-mono);font-size:.8rem;color:var(--ink-3);transition:border-color .3s,color .3s,background .3s}
+.round.lit .node{border-color:var(--ink);color:var(--ink);background:var(--paper-2)}
+.round .name{font-family:var(--font-display);font-weight:600;font-size:1.05rem}
+.round .big{font-family:var(--font-mono);font-size:2.2rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.round .big small{font-size:.8rem;color:var(--ink-3);margin-left:6px;font-family:var(--font-body)}
+.round .note{color:var(--ink-2);font-size:.9rem}
+.rounds .shot{margin-top:48px}
+
+/* who */
+.door{position:relative}
+.door ul{margin:6px 0 0;padding-left:1.1em;color:var(--ink-2);font-size:.94rem;display:grid;gap:4px}
+.who .shot{margin-top:40px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:960px){.gallery{grid-template-columns:1fr}}
+.gallery figure{margin:0;display:grid;gap:12px}
+.gallery figcaption{font-size:.92rem;color:var(--ink-2)}
+.gallery figcaption b{display:block;color:var(--ink);font-weight:500;font-family:var(--font-display)}
+.gallery .shot{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.gallery .shot:hover{transform:translateY(-4px)}
+
+/* editions */
+.editions .card{padding:28px}
+.editions .price{font-family:var(--font-display);font-size:1.6rem;font-weight:800}
+.editions ul{margin:8px 0 0;padding-left:1.1em;color:var(--ink-2);display:grid;gap:6px;font-size:.95rem}
+.editions .tag{display:inline-block;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue);width:max-content}
+
+/* cta */
+.cta{padding-block:96px}
+/* 這一塊固定深藍，不跟主題翻轉：深色模式下 --ink 會變淺，白字就不見了。 */
+.cta .box{background:#0F1E3A;color:#EDF1F7;border-radius:16px;padding:64px 48px;display:grid;gap:18px;justify-items:start;position:relative;overflow:hidden}
+@media (max-width:600px){.cta .box{padding:44px 24px}}
+.cta h2{color:#fff}
+.cta p{color:rgba(237,241,247,.78);max-width:34em}
+.cta .btn-primary{background:#fff;color:#0F1E3A}
+footer{padding-block:28px 48px;color:var(--ink-3);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{transform:none;opacity:1}
+  .hero .shot{transform:none}
+  .pin,.stamp,.wash{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 663 768" aria-hidden="true"><path fill="currentColor" d="M460 0H663V414L535 339V119L320 414H663V768H535V537H320L155 768H0L260 414H155Z"/></svg>驗厝通 HomePass</a>
+    <ul>
+      <li><a href="#field">現場</a></li>
+      <li><a href="#rounds">初驗到結案</a></li>
+      <li><a href="#repairs">修繕</a></li>
+      <li><a href="#who">角色</a></li>
+      <li><a href="#office">辦公室</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#contact">預約展示</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">建設公司的交屋驗收系統</p>
+      <h1 style="margin-top:14px">每一戶的缺失，<br>從<em>初驗</em>到<em>結案</em>都有下落。</h1>
+      <p class="lede" style="margin-top:22px">戶型畫一次圖，幾十戶跟著用；工地裡單手記檢查點；每一輪產出的報告固定不變；修繕派給哪家廠商、修好沒有，一張清單追到底。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">預約 30 分鐘展示</a>
+        <a class="btn btn-ghost" href="#field">看看現場怎麼用</a>
+      </div>
+      <div class="hero-facts">
+        <span>建案 → 戶別 → 區域 → 檢查點</span>
+        <span>初驗、複驗、結案逐輪留存</span>
+        <span>驗屋公司與客戶各有入口</span>
+      </div>
+    </div>
+
+    <div class="shot" id="stage" aria-label="戶別頁的全螢幕平面圖：逐區記檢查點與判定">
+      <div class="chrome"><i></i><i></i><i></i><span>homepass · 澄品四季 A1-5F</span></div>
+      <div class="view" id="stage-view">
+        <img src="img/03-unit.jpg" width="2880" height="2160" alt="戶別頁按下平面圖鈕後的全螢幕平面圖：客廳、餐廳、臥室、衛浴與陽台，可以縮放">
+        <div class="wash" id="wash"></div>
+        <div class="pin" id="pin"><div class="dot"></div></div>
+        <div class="stamp" id="stamp">合格</div>
+        <div class="ticker" id="ticker" aria-live="polite"><span class="k">—</span><span>逐區記檢查點，判定一下就切</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="split field" id="field">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">在工地用手機</p>
+      <h2 style="margin-top:12px">工地裡只有一隻手，<br>畫面就照一隻手排。</h2>
+      <p class="lede" style="margin-top:18px">檢查點是這套系統裡被大量建立的東西，而它都發生在現場。手機上就是同一套畫面，不用切換任何模式：返回列固定在上方，區域就地展開，記一筆不換頁，平面圖收在右下角一按就是全螢幕。</p>
+      <ul class="feature-list">
+        <li><span class="ico">＋</span><div><b>預設多、必填少</b><span>點區域裡的項目就開一個檢查點，工種、分類都選得到現成的；判定一下切得動。</span></div></li>
+        <li><span class="ico">▢</span><div><b>圖面一按就全螢幕</b><span>平面圖收在右下角，捲到哪都按得到；打開就是全螢幕，雙指縮放、拖著看。</span></div></li>
+        <li><span class="ico">⊞</span><div><b>圖跟著戶型走</b><span>一種格局幾十戶，圖只畫一次；區域範圍圈在戶型上，每一戶自動有顏色。</span></div></li>
+      </ul>
+    </div>
+    <div class="phone reveal">
+      <div class="screen"><img src="img/10-field-mobile.jpg" width="1170" height="2532" alt="手機上的戶別頁：上方固定的返回列，客廳就地展開成檢查項目與有無缺失，右下角是平面圖浮動鈕"></div>
+    </div>
+  </div>
+</section>
+
+<section class="rounds" id="rounds">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">初驗、複驗、結案</p>
+      <h2>一戶會被走過很多次，<br>每一次都要說得出那天發生了什麼。</h2>
+      <p class="lede">缺失屬於記下它的那一輪；之後每一輪各留一筆結果。完成一輪的那一刻，那輪的報告就產生並留存——之後怎麼改資料，那份文件都不會變。</p>
+    </div>
+    <div class="timeline reveal" id="timeline">
+      <div class="fill" id="tl-fill"></div>
+      <div class="round" data-n="42"><div class="node">R0</div><div class="name">初驗</div><div class="big"><span class="cnt">0</span><small>個缺失</small></div><p class="note">屋主、驗屋公司或自家人員走一遍，逐點記下、拍照、判定。</p></div>
+      <div class="round" data-n="17"><div class="node">R1</div><div class="name">複驗 1</div><div class="big"><span class="cnt">0</span><small>個未結</small></div><p class="note">修繕清單派給廠商；複驗只看上一輪沒過的，過了就凍結。</p></div>
+      <div class="round" data-n="3"><div class="node">R2</div><div class="name">複驗 2</div><div class="big"><span class="cnt">0</span><small>個未結</small></div><p class="note">還沒過的繼續追；每一輪的簽名、日期、去的人都記在那一輪上。</p></div>
+      <div class="round" data-n="0"><div class="node">✓</div><div class="name">結案</div><div class="big"><span class="cnt">0</span><small>個未結</small></div><p class="note">戶別標記完成即鎖定；要再動先重新開啟，交出去的文件不會無聲分岔。</p></div>
+    </div>
+    <div class="shot round reveal">
+      <div class="chrome"><i></i><i></i><i></i><span>homepass · 文心朗朗 C1-3F · 檢驗紀錄</span></div>
+      <div class="view"><img src="img/04-unit-rounds.jpg" width="2880" height="1800" alt="檢驗紀錄：初驗、第 1 次複驗、第 2 次複驗各一列，記著檢驗日期、完成時間與負責人"></div>
+    </div>
+  </div>
+</section>
+
+<section class="split flip repairs" id="repairs">
+  <div class="wrap">
+    <div class="shot round reveal">
+      <div class="chrome"><i></i><i></i><i></i><span>homepass · 文心朗朗 · 修繕</span></div>
+      <div class="view"><img src="img/05-repairs.jpg" width="2880" height="2142" alt="修繕清單：每一筆待修的戶別、區域、工種、內容、狀態與指派的修繕廠商"></div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">修繕</p>
+      <h2 style="margin-top:12px">不合格的下一步，<br>是誰去修、修好沒有。</h2>
+      <p class="lede" style="margin-top:18px">一個建案所有交出去的缺失集中在一張清單：戶別、區域、工種、內容、照片，指派給哪家廠商就在那一列上選。廠商回報修好了，複驗時再看一次。</p>
+      <ul class="feature-list">
+        <li><span class="ico">≡</span><div><b>只列交出去的</b><span>還沒完成初驗的戶不在這裡——那些紀錄還沒交出去，不該有人拿去修。</span></div></li>
+        <li><span class="ico">⇄</span><div><b>廠商跟著工種</b><span>修繕廠商是公司的主檔，哪家做泥作、哪家做水電，選單只給對的。</span></div></li>
+        <li><span class="ico">↺</span><div><b>回報可以撤回</b><span>報錯了撤掉就好；歷程留著，複驗看得出這一點走過幾回。</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="who">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">角色與入口</p>
+      <h2>同一份資料，<br>每個角色看到自己該看的。</h2>
+      <p class="lede">建設公司掌握全局；受委託的驗屋公司只處理被指派的戶別；買房的客戶不必經過任何人，登入就能看到自己那一戶的報告。權限依角色而定，不必另外設定。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card door reveal">
+        <h3>建設公司</h3>
+        <p>客服、工務、品管各自有職稱；能做什麼由職稱決定，職稱由公司自己定義。</p>
+        <ul><li>建案、戶型、戶別、排程、行事曆</li><li>修繕清單與廠商派工</li><li>成員與職稱、操作紀錄、回收桶</li><li>成員可限定只看某些建案或戶別</li></ul>
+      </div>
+      <div class="card door b reveal">
+        <h3>驗屋公司</h3>
+        <p>由建設公司在系統裡登記公司與人員；驗屋師以身分證字號登入，進入專為檢驗設計的精簡介面。</p>
+        <ul><li>只看到被指派代驗的戶別</li><li>記檢查點、簽名、完成這一輪</li><li>客戶資料、設定與其他建案不在視野內</li></ul>
+      </div>
+      <div class="card door c reveal">
+        <h3>客戶</h3>
+        <p>客戶資料建立完成即可登入，不需要另外開帳號或設密碼。</p>
+        <ul><li>只看到自己名下的戶別，跨建案也一樣</li><li>自己的戶別可以記檢查點、簽名、完成這一輪</li><li>每一輪完成的報告都能下載</li></ul>
+      </div>
+    </div>
+    <div class="shot round reveal">
+      <div class="chrome"><i></i><i></i><i></i><span>homepass · 驗屋公司</span></div>
+      <div class="view"><img src="img/07-companies.jpg" width="2880" height="1800" alt="驗屋公司列表：每家公司的名稱、統編、電話、人數與代驗戶數"></div>
+    </div>
+  </div>
+</section>
+
+<section class="office" id="office">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">辦公室這一端</p>
+      <h2>整個建案一張表，整個月一張曆。</h2>
+      <p class="lede">現場記的東西回到桌上要看得全：哪一戶到哪一輪、哪天誰去哪裡、誰能做什麼。</p>
+    </div>
+    <div class="gallery">
+      <figure class="reveal">
+        <div class="shot round"><div class="chrome"><i></i><i></i><i></i><span>建案 · 戶別矩陣</span></div><div class="view"><img src="img/02-project-matrix.jpg" width="2880" height="1800" alt="建案頁的戶別矩陣：樓層乘棟別的格子，每格顯示該戶的進度"></div></div>
+        <figcaption><b>戶別矩陣</b>樓層 × 棟別一眼看完；哪一戶在初驗、哪一戶結案，顏色說話。多選整層就能一起處理。</figcaption>
+      </figure>
+      <figure class="reveal">
+        <div class="shot round"><div class="chrome"><i></i><i></i><i></i><span>行事曆</span></div><div class="view"><img src="img/06-calendar.jpg" width="2880" height="1800" alt="月曆：每一天排了哪幾戶要驗、由誰去"></div></div>
+        <figcaption><b>行事曆</b>排程掛在戶別上，行事曆回答「哪天、誰、去哪一戶」；完成那一趟，排程自動劃掉。</figcaption>
+      </figure>
+      <figure class="reveal">
+        <div class="shot round"><div class="chrome"><i></i><i></i><i></i><span>成員管理 · 職稱</span></div><div class="view"><img src="img/09-job-titles.jpg" width="2880" height="1800" alt="職稱管理對話框：部門底下的職稱與各自勾選的能力"></div></div>
+        <figcaption><b>職稱與能力</b>能力掛在職稱上，不掛在人身上。公司自己定義職稱；沒有人能把別人設成比自己大。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="box reveal">
+      <p class="eyebrow" style="color:rgba(237,241,247,.6)">聯絡我們</p>
+      <h2>拿你們的一個建案，<br>30 分鐘走一遍。</h2>
+      <p>從建戶型、畫區域、現場記缺失，到完成初驗、派修繕、匯出報告。用你們自己的格局圖，不用範例。</p>
+      <a class="btn btn-primary" href="mailto:dev@lyztw.com?subject=%E9%A9%97%E5%8E%9D%E9%80%9A%20HomePass%20%E5%B1%95%E7%A4%BA">寄信到 dev@lyztw.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>驗厝通 HomePass · 萊茲特資訊科技</span>
+    <span class="mono">建案 → 戶別 → 區域 → 檢查點</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if(e.target.id === 'timeline') runTimeline();
+      io.unobserve(e.target);
+    });
+  }, {threshold:.2});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* hero: pins + stamps over the real floor plan (percent coordinates on the screenshot) */
+  var view = document.getElementById('stage-view'), pin = document.getElementById('pin'),
+      stamp = document.getElementById('stamp'), wash = document.getElementById('wash'), ticker = document.getElementById('ticker');
+  // 全螢幕平面圖鋪滿截圖，房間的位置取自示範戶型的區域範圍（docs/site/README.md「主圖」）。
+  var rooms = [
+    {name:'客廳', x:15.5, y:27.9, w:20.0, h:41.4, v:'pass', trade:'鋁窗', text:'落地窗開關順暢、無滲水痕'},
+    {name:'餐廳', x:38.9, y:27.9, w:24.6, h:41.4, v:'fail', trade:'水電', text:'插座無接地'},
+    {name:'書房', x:63.0, y:26.8, w:21.3, h:39.2, v:'pass', trade:'油漆', text:'牆面平整無色差'},
+    {name:'主衛浴',x:84.6, y:26.8, w:19.8, h:39.2, v:'fail', trade:'泥作', text:'地坪洩水坡度不足，積水'},
+    {name:'主臥', x:16.3, y:71.2, w:21.5, h:43.1, v:'fail', trade:'泥作', text:'窗台磁磚空鼓 2 片'},
+    {name:'次臥', x:39.7, y:71.2, w:23.1, h:43.1, v:'pass', trade:'木作', text:'房門關閉無異音、門縫均勻'},
+    {name:'客衛浴',x:73.4, y:57.5, w:42.2, h:20.1, v:'pass', trade:'水電', text:'淋浴龍頭冷熱正常'},
+    {name:'陽台', x:73.4, y:80.7, w:42.2, h:24.3, v:'fail', trade:'防水', text:'女兒牆泛水未施作'}
+  ];
+  var i = 0;
+  function step(){
+    var r = rooms[i % rooms.length];
+    pin.style.left = r.x+'%'; pin.style.top = (r.y-1.5)+'%';
+    pin.classList.remove('show'); void pin.offsetWidth; pin.classList.add('show');
+    wash.className = 'wash'; wash.style.left = (r.x - r.w/2)+'%'; wash.style.top = (r.y - r.h/2)+'%'; wash.style.width = r.w+'%'; wash.style.height = r.h+'%';
+    stamp.classList.remove('show','pass','fail');
+    stamp.textContent = r.v === 'pass' ? '合格' : '不合格';
+    setTimeout(function(){
+      stamp.style.left = (r.x + 3)+'%'; stamp.style.top = (r.y + 3)+'%';
+      stamp.classList.add(r.v,'show'); wash.classList.add(r.v,'show');
+      ticker.innerHTML = '<span class="k">'+r.name+' · '+r.trade+'</span><span class="v '+r.v+'">'+(r.v==='pass'?'合格':'不合格')+'</span><span>'+r.text+'</span>';
+    }, 480);
+    i++;
+  }
+  if(!reduce){ step(); setInterval(step, 2400); }
+
+  var tlRan = false;
+  function runTimeline(){
+    if(tlRan) return; tlRan = true;
+    var rs = document.querySelectorAll('#timeline .round'), fill = document.getElementById('tl-fill');
+    fill.style.width = '100%';
+    rs.forEach(function(r, n){
+      setTimeout(function(){
+        r.classList.add('lit');
+        var target = +r.dataset.n, el = r.querySelector('.cnt'), t0 = performance.now(), dur = 900;
+        if(reduce){ el.textContent = target; return; }
+        (function tick(now){
+          var p = Math.min(1,(now-t0)/dur); p = 1-Math.pow(1-p,3);
+          el.textContent = Math.round(target*p);
+          if(p<1) requestAnimationFrame(tick);
+        })(t0);
+      }, n*600);
+    });
+  }
+  if(reduce){
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    document.querySelectorAll('#timeline .round').forEach(function(r){ r.classList.add('lit'); r.querySelector('.cnt').textContent = r.dataset.n; });
+  }
+})();
+</script>
+
+</body>
+</html>
