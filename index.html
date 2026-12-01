@@ -83,10 +83,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--brand);outline-offset
 .hero .lede{text-align:center}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px}
 .hero-note{color:var(--ink-3);font-size:.88rem}
-.stage-wrap{margin:56px auto 0;max-width:980px;perspective:2200px}
-.stage-wrap .shot{transform:rotateX(7deg);transform-origin:50% 0;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.stage-wrap:hover .shot{transform:none}
-@media (max-width:720px){.stage-wrap .shot{transform:none}}
+.stage-wrap{margin:56px auto 0;max-width:980px}
 .pin{position:absolute;transform:translate(-50%,-100%) scale(.2);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s;z-index:3}
 .pin.show{transform:translate(-50%,-100%) scale(1);opacity:1}
 .pin .dot{width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--brand);box-shadow:0 0 0 3px #fff,0 6px 14px -6px rgba(0,0,0,.45)}
@@ -127,10 +124,9 @@ section{padding-block:112px}
 .feature-list span{color:var(--ink-2);font-size:.95rem}
 
 /* phone */
-.phone{width:min(300px,100%);margin:0 auto;background:var(--ink);border-radius:42px;padding:10px;box-shadow:var(--shadow-lg);animation:float 7s ease-in-out infinite}
+.phone{width:min(300px,100%);margin:0 auto;background:var(--ink);border-radius:42px;padding:10px;box-shadow:var(--shadow-lg)}
 .phone .screen{border-radius:32px;overflow:hidden;background:#F6F8FB}
 .phone img{width:100%;height:auto}
-@keyframes float{50%{transform:translateY(-8px)}}
 
 /* rounds */
 .rounds{background:var(--bg-soft);border-block:1px solid var(--line)}
@@ -194,7 +190,6 @@ footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{transform:none;opacity:1}
-  .stage-wrap .shot{transform:none}
   .pin,.stamp,.wash{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}
 }
 </style>
